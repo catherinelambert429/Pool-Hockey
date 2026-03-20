@@ -1,0 +1,151 @@
+﻿@model ChoixAffrontementsVM
+
+@{
+    ViewData["Title"] = "ChoixAffrontment";
+}
+
+<h2 class="text-center">Choix pour les affrontements en 1re ronde</h2>
+<hr class="my-3" style="height:5px"/>
+@if(Model.AssOuest_SecCentrale_Serie1_Equipe1_Id != 0 && ViewBag.NroRonde == 1)
+{
+    <div class="text-center">
+        <p class="text-warning">Une liste de séries a déja été créée, vous pouvez modifier vos choix avant le début de la 1re ronde.</p>
+    </div>
+}
+@if(ViewBag.NroRonde != 1)
+{
+    <div class="text-center">
+        <p class="text-warning">Vous ne pouvez plus modifier les équipes en 1re ronde.</p>
+    </div>
+}
+<form asp-action="ChoixAffrontement" method="post">
+    <div class="row justify-content-around text-center">
+        <div asp-validation-summary="ModelOnly" class="text-danger fs-2"></div>
+
+        <div class="mt-3 text-center">
+        <label for="Numero" class="form-label fw-bold">Numero de ronde</label>
+        <input type="text" class="form-control text-center w-25 mx-auto" value="@ViewBag.NroRonde" readonly />
+    </div>
+
+        <div class="col-5">
+            <h3>Association Ouest</h3>
+            <fieldset class="fieldset-ouest">
+                Série #1 | Section Centrale
+                <select class="form-select mb-1" asp-for="AssOuest_SecCentrale_Serie1_Equipe1_Id" asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssOuest_SecCentrale_Serie1_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssOuest_SecCentrale_Serie1_Equipe2_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>                
+                <span asp-validation-for="AssOuest_SecCentrale_Serie1_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+
+            <fieldset class="fieldset-ouest">
+                Série #2 | Section Centrale
+                <select class="form-select mb-1" asp-for=AssOuest_SecCentrale_Serie2_Equipe1_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssOuest_SecCentrale_Serie2_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssOuest_SecCentrale_Serie2_Equipe2_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>
+                <span asp-validation-for="AssOuest_SecCentrale_Serie2_Equipe2_Id" class="text-danger"></span>
+            </fieldset class="fieldset-ouest">
+
+            <fieldset class="fieldset-ouest">
+                Série #1 | Section Pacifique
+                <select class="form-select mb-1" asp-for=AssOuest_SecPacifique_Serie1_Equipe1_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssOuest_SecPacifique_Serie1_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssOuest_SecPacifique_Serie1_Equipe2_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>                
+                <span asp-validation-for="AssOuest_SecPacifique_Serie1_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+
+            <fieldset class="fieldset-ouest">
+                Série #2 | Section Pacifique
+                <select class="form-select mb-1" asp-for=AssOuest_SecPacifique_Serie2_Equipe1_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssOuest_SecPacifique_Serie2_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssOuest_SecPacifique_Serie2_Equipe2_Id asp-items="@ViewBag.ListeEquipesOuest" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>
+                <span asp-validation-for="AssOuest_SecPacifique_Serie2_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+        </div>
+        <div class="col-5">
+            <h3>Association Est</h3>
+            <fieldset class="fieldset-est">
+                Série #1 | Section Atlantique
+                <select class="form-select mb-1" asp-for=AssEst_SecAtlantique_Serie1_Equipe1_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssEst_SecAtlantique_Serie1_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssEst_SecAtlantique_Serie1_Equipe2_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>
+                <span asp-validation-for="AssEst_SecAtlantique_Serie1_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+
+            <fieldset class="fieldset-est">
+                Série #2 | Section Atlantique
+                <select class="form-select mb-1" asp-for=AssEst_SecAtlantique_Serie2_Equipe1_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssEst_SecAtlantique_Serie2_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssEst_SecAtlantique_Serie2_Equipe2_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>
+                <span asp-validation-for="AssEst_SecAtlantique_Serie2_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+
+            <fieldset class="fieldset-est">
+                Série #1 | Section Métropolitaine
+                <select class="form-select mb-1" asp-for=AssEst_SecMetropolitaine_Serie1_Equipe1_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssEst_SecMetropolitaine_Serie1_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssEst_SecMetropolitaine_Serie1_Equipe2_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>
+                <span asp-validation-for="AssEst_SecMetropolitaine_Serie1_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+
+            <fieldset class="fieldset-est">
+                Série #2 | Section Métropolitaine
+                <select class="form-select mb-1" asp-for=AssEst_SecMetropolitaine_Serie2_Equipe1_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #1</option>
+                </select>
+                <span asp-validation-for="AssEst_SecMetropolitaine_Serie2_Equipe1_Id" class="text-danger"></span>
+                <select class="form-select" asp-for=AssEst_SecMetropolitaine_Serie2_Equipe2_Id asp-items="@ViewBag.ListeEquipesEst" onchange="filterSelects()">
+                    <option selected disabled> Choisir équipe #2</option>
+                </select>
+                <span asp-validation-for="AssEst_SecMetropolitaine_Serie2_Equipe2_Id" class="text-danger"></span>
+            </fieldset>
+        </div>
+        <input id="submit_btn" class="btn btn-primary w-25" type="submit" value="Enregistrer">
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/ActualiserSelectListEquipes.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        var nroRonde = @ViewBag.NroRonde;
+        const selects = document.getElementsByTagName('select');
+        for (let i = 0; i < selects.length; i++) {
+            if (nroRonde != 1) {
+                selects[i].disabled = true;
+            }
+        }
+        if (nroRonde != 1) {
+            document.getElementById('submit_btn').disabled = true;
+            }
+    });
+    </script>
+}

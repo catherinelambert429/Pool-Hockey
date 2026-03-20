@@ -1,0 +1,97 @@
+﻿@model PredictionVM
+
+<h1>Hockey Pool - Prédictions du Tournoi</h1>
+
+<!-- Formulaire de saisie des prédictions -->
+@* Le formulaire est affiché dans les deux modes ; en mode consultation, les champs seront désactivés *@
+<form asp-action="Prediction" method="post" class="mb-2">
+    @Html.AntiForgeryToken()
+    <!-- Champ caché pour le ParticipantId -->
+    <input type="hidden" name="ParticipantId" value="@Model.ParticipantId" />
+
+    <div class="bracket-container">
+        <!-- Afficher les 8 matchs (16 équipes au total) -->
+        <div class="table round round-1">
+            <h2 class="text-light">Ronde <span class="text-danger">@ViewBag.NumeroRondeEnCours</span> - Confrontations</h2>
+            <div class="matches">
+                @for (int i = 0; i < Model.SerieEquipes.Count; i++)
+                {
+                    <div class="match-card @(Model.SerieEquipes[i].Serie.Statut == Statut.Fini ? "d-none" : "")">
+                        <!-- Informations des équipes du match -->
+                        <div class="match-teams">
+                            <div class="team">
+                                <img src="@Model.SerieEquipes[i].Equipe1.Logo" alt="@Model.SerieEquipes[i].Equipe1.AbreviationNom" class="team-logo" />
+                                <p class="team-name">@Model.SerieEquipes[i].Equipe1.AbreviationNom</p>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <img src="@Model.SerieEquipes[i].Equipe2.Logo" alt="@Model.SerieEquipes[i].Equipe2.AbreviationNom" class="team-logo" />
+                                <p class="team-name">@Model.SerieEquipes[i].Equipe2.AbreviationNom</p>
+                            </div>
+                        </div>
+
+                        <!-- On inclut un champ caché pour la SerieId correspondant à ce match -->
+                        <input type="hidden" name="Predictions[@i].SerieId" value="@Model.SerieEquipes[i].SerieId" />
+
+                        <!-- On inclut un champ caché pour StatutSerie et RondeNumber correspondant à ce match -->
+                        <input type="hidden" name="Predictions[@i].StatutSerie" value="@Model.Predictions[i].StatutSerie" />
+                        <input type="hidden" name="Predictions[@i].RondeNumber" value="@Model.Predictions[i].RondeNumber" />
+
+                        <!-- Prédiction et attribution de case -->
+                        <div class="prediction">
+                            <label for="prediction-@(i)">Qui va gagner ?</label>
+                            <select name="Predictions[@i].PredictedWinnerId" id="prediction-@(i)" required class="@(Model.IsEditable ? "" : "prediction-read-only")">
+                                <option value="">Sélectionner une équipe</option>
+                                <option value="@Model.SerieEquipes[i].Equipe1.Id" data-logo="@Model.SerieEquipes[i].Equipe1.Logo"
+                                        selected="@(Model.Predictions[i].PredictedWinnerId == Model.SerieEquipes[i].Equipe1.Id)">
+                                    @Model.SerieEquipes[i].Equipe1.AbreviationNom
+                                </option>
+                                <option value="@Model.SerieEquipes[i].Equipe2.Id" data-logo="@Model.SerieEquipes[i].Equipe2.Logo"
+                                        selected="@(Model.Predictions[i].PredictedWinnerId == Model.SerieEquipes[i].Equipe2.Id)">
+                                    @Model.SerieEquipes[i].Equipe2.AbreviationNom
+                                </option>
+                            </select>
+
+                            <label for="casilla-@(i)">Attribuer une case (1-15) :</label>
+                            <select name="Predictions[@i].PredictionValue" id="casilla-@(i)" required class="value-select @(Model.IsEditable ? "" : "prediction-read-only")">
+                                <option value="">Sélectionner une case</option>
+                                @for (int j = 1; j <= 15; j++)
+                                {
+
+                                    <option value="@j" selected="@(Model.Predictions[i].PredictionValue == j)">@j</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                }
+
+                <!-- Historique des prédictions : 15 cases (carrés) -->
+                <div class="casillas-container">
+                    <h2 class="text-light">Historique des Prédictions</h2>
+                    <div class="casillas">
+                        @for (int i = 1; i <= 15; i++)
+                        {
+                            <div class="casilla d-flex flex-column" id="casilla-@i">
+                                <div>@i</div>
+                                <div class="logo-container" id="logo-casilla-@i"></div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Le bouton de soumission n'est affiché qu'en mode édition *@
+    @if (Model.IsEditable)
+    {
+        <button type="button" id="autofill-btn" class="btn btn-secondary @(ViewBag.NumeroRondeEnCours!=1 ? "d-none" : "")">Remplir automatiquement</button>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Enregistrer les Prédictions</button>
+    }
+</form>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/Prediction.js"></script>
+}
+

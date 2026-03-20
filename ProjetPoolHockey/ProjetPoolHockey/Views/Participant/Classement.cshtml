@@ -1,0 +1,262 @@
+@model List<ClassementVM>
+
+@{
+    ViewData["Title"] = "Classement";
+    var user = await UserManager.GetUserAsync(HttpContextAccessor.HttpContext.User);
+}
+
+<h2>Classement des participants</h2>
+
+@if (Model.Count > 0)
+{
+    <div class="row">
+        <div class="col">
+            <input class="mb-1" type="text" id="rechercheNom" onkeyup="RechercheNom()" placeholder="Recherche par pseudo...">
+        </div>
+        <div class="btn-group mb-2 me-3 col">
+            <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" checked onclick="toggleSection('ronde1')">
+            <label class="btn btn-outline-primary" for="btncheck1">Ronde 1</label>
+
+            <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off" checked onclick="toggleSection('ronde2')">
+            <label class="btn btn-outline-primary" for="btncheck2">Ronde 2</label>
+
+            <input type="checkbox" class="btn-check" id="btncheck3" autocomplete="off" checked onclick="toggleSection('ronde3')">
+            <label class="btn btn-outline-primary" for="btncheck3">Ronde 3</label>
+
+            <input type="checkbox" class="btn-check" id="btncheck4" autocomplete="off" checked onclick="toggleSection('ronde4')">
+            <label class="btn btn-outline-primary" for="btncheck4">Ronde 4</label>
+        </div>
+    </div>
+
+    <table id="tableClassement" class="row">
+        <thead>
+            <tr>
+                <th rowspan="3" colspan="2"></th>
+                <th rowspan="3" colspan="15">Prédictions</th>
+                <th colspan="23">Officiel</th>
+            </tr>
+            <tr>
+                <th colspan="4" class="ronde1">Première Ronde</th>
+                <th colspan="4" class="ronde2">Deuxième Ronde</th>
+                <th colspan="4" class="ronde3">Troisième Ronde</th>
+                <th colspan="4" class="ronde4">Ronde Finale</th>
+                <th colspan="7">Total</th>
+            </tr>
+            <tr>
+                @for (var i = 1; i <= 4; i++)
+                {
+                    <th colspan="2" class="@("ronde" + i)">Prédictions</th>
+                    <th colspan="2" class="@("ronde" + i)">Points</th>
+                }
+                <th colspan="2">Prédictions</th>
+                <th colspan="5">Points</th>
+            </tr>
+            <tr>
+                <th>Rang <span class="icone-tri" onclick="TrierTableNombre(0)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" style="height:20px; width:10px;"><path d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z" /></svg></span></th>
+                <th>Pseudo <span class="icone-tri" onclick="TrierTableNom(1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" style="height:20px; width:10px;"><path d="M137.4 41.4c12.5-12.5 32.8-12.5 45.3 0l128 128c9.2 9.2 11.9 22.9 6.9 34.9s-16.6 19.8-29.6 19.8L32 224c-12.9 0-24.6-7.8-29.6-19.8s-2.2-25.7 6.9-34.9l128-128zm0 429.3l-128-128c-9.2-9.2-11.9-22.9-6.9-34.9s16.6-19.8 29.6-19.8l256 0c12.9 0 24.6 7.8 29.6 19.8s2.2 25.7-6.9 34.9l-128 128c-12.5 12.5-32.8 12.5-45.3 0z" /></svg></span></th>
+                @for (var i = 1; i <= 15; i++)
+                {
+                    <th>@i</th>
+                }
+                @for (var i = 1; i <= 4; i++)
+                {
+                    <th class="@("ronde" + i)">Bonnes</th>
+                    <th class="@("ronde" + i)">Fausses</th>
+                    <th class="@("ronde" + i)">Accumulés</th>
+                    <th class="@("ronde" + i)">Perdus</th>
+                }
+                <th>Bonnes</th>
+                <th>Fausses</th>
+                <th>Dans ronde</th>
+                <th>Accumulés</th>
+                <th>Perdus</th>
+                <th>En jeu</th>
+                <th>Potentiels</th>
+            </tr>
+        </thead>
+        <tbody>         
+            @if(user != null && !User.IsInRole("admin"))
+            {
+                var participantConnecte = Model.Where(vm => vm.PseudoParticipant == user.Pseudo).FirstOrDefault();
+                if(participantConnecte != null)
+                {
+                    <tr id="user-row">
+                        <td>@(Model.IndexOf(participantConnecte) + 1)</td>
+                        <td class="sticky">@participantConnecte.PseudoParticipant</td>
+                        @for (int j = 1; j <= 15; j++)
+                        {
+                            var choixVM = participantConnecte.ListeChoixVM.Where(c => c.choix.Point == j).FirstOrDefault();
+                            if (choixVM != null && choixVM.choix.Point == j)
+                            {
+                                var logo = choixVM.choix.Logo;
+
+                                bool estGagnant = choixVM.choix.EstBon;
+
+                                string classeFond = estGagnant ? "fond-vert-fonce" : "fond-rouge-fonce";
+                                if (choixVM.statutSerie == Statut.EnCours)
+                                {
+                                    <td><div class="@(choixVM.EnTrainDePerdre ? "fond-rouge-pale":"fond-vert-pale")"><img class="img-logo-classement" src="@logo" /></div></td>
+                                }
+                                else
+                                {
+                                    <td><div class="@classeFond align-items-center"><img class="img-logo-classement" src="@logo" /></div></td>
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                        }
+                        <td class="ronde1">@participantConnecte.PredictionsBonnes1reRde</td>
+                        <td class="ronde1">@participantConnecte.PredictionsFausses1reRde</td>
+                        <td class="ronde1">@participantConnecte.PointsAccumules1reRde</td>
+                        <td class="ronde1">@participantConnecte.PointsPerdus1reRde</td>
+                        <td class="ronde2">@participantConnecte.PredictionsBonnes2reRde</td>
+                        <td class="ronde2">@participantConnecte.PredictionsFausses2reRde</td>
+                        <td class="ronde2">@participantConnecte.PointsAccumules2reRde</td>
+                        <td class="ronde2">@participantConnecte.PointsPerdus2reRde</td>
+                        <td class="ronde3">@participantConnecte.PredictionsBonnes3reRde</td>
+                        <td class="ronde3">@participantConnecte.PredictionsFausses3reRde</td>
+                        <td class="ronde3">@participantConnecte.PointsAccumules3reRde</td>
+                        <td class="ronde3">@participantConnecte.PointsPerdus3reRde</td>
+                        <td class="ronde4">@participantConnecte.PredictionsBonnes4reRde</td>
+                        <td class="ronde4">@participantConnecte.PredictionsFausses4reRde</td>
+                        <td class="ronde4">@participantConnecte.PointsAccumules4reRde</td>
+                        <td class="ronde4">@participantConnecte.PointsPerdus4reRde</td>
+                        <td>@participantConnecte.PredictionsBonnesTotal</td>
+                        <td>@participantConnecte.PredictionsFaussesTotal</td>
+                        <td>@participantConnecte.PointsRdeEnCours</td>
+                        <td>@participantConnecte.PointsAccumulesTotal</td>
+                        <td>@participantConnecte.PointsPerdusTotal</td>
+                        <td>@participantConnecte.PointsEnJeu</td>
+                        <td>@participantConnecte.PointsPotentiels</td>
+                    </tr>
+                }
+            }
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                if(user != null && Model[i].PseudoParticipant != user.Pseudo)
+                {
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td class="sticky">@Model[i].PseudoParticipant</td>
+                        @for (int j = 1; j <= 15; j++)
+                        {
+                            var choixVM = Model[i].ListeChoixVM.Where(c => c.choix.Point == j).FirstOrDefault();
+                            if (choixVM != null && choixVM.choix.Point == j)
+                            {
+                                var logo = choixVM.choix.Logo;
+                            
+                                bool estGagnant = choixVM.choix.EstBon; 
+                      
+                                string classeFond = estGagnant ? "fond-vert-fonce" : "fond-rouge-fonce" ;
+                                if(choixVM.statutSerie == Statut.EnCours)
+                                {
+                                    <td><div class="@(choixVM.EnTrainDePerdre ? "fond-rouge-pale":"fond-vert-pale")"><img class="img-logo-classement" src="@logo" /></div></td>
+                                }
+                                else
+                                {
+                                    <td><div class="@classeFond align-items-center"><img class="img-logo-classement" src="@logo" /></div></td>
+                                }                             
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                        }
+                        <td class="ronde1">@Model[i].PredictionsBonnes1reRde</td>
+                        <td class="ronde1">@Model[i].PredictionsFausses1reRde</td>
+                        <td class="ronde1">@Model[i].PointsAccumules1reRde</td>
+                        <td class="ronde1">@Model[i].PointsPerdus1reRde</td>
+                        <td class="ronde2">@Model[i].PredictionsBonnes2reRde</td>
+                        <td class="ronde2">@Model[i].PredictionsFausses2reRde</td>
+                        <td class="ronde2">@Model[i].PointsAccumules2reRde</td>
+                        <td class="ronde2">@Model[i].PointsPerdus2reRde</td>
+                        <td class="ronde3">@Model[i].PredictionsBonnes3reRde</td>
+                        <td class="ronde3">@Model[i].PredictionsFausses3reRde</td>
+                        <td class="ronde3">@Model[i].PointsAccumules3reRde</td>
+                        <td class="ronde3">@Model[i].PointsPerdus3reRde</td>
+                        <td class="ronde4">@Model[i].PredictionsBonnes4reRde</td>
+                        <td class="ronde4">@Model[i].PredictionsFausses4reRde</td>
+                        <td class="ronde4">@Model[i].PointsAccumules4reRde</td>
+                        <td class="ronde4">@Model[i].PointsPerdus4reRde</td>
+                        <td>@Model[i].PredictionsBonnesTotal</td>
+                        <td>@Model[i].PredictionsFaussesTotal</td>
+                        <td>@Model[i].PointsRdeEnCours</td>
+                        <td>@Model[i].PointsAccumulesTotal</td>
+                        <td>@Model[i].PointsPerdusTotal</td>
+                        <td>@Model[i].PointsEnJeu</td>
+                        <td>@Model[i].PointsPotentiels</td>
+                    </tr>
+                }
+                else if (user == null)
+                {                 
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td class="sticky">@Model[i].PseudoParticipant</td>
+                        @for (int j = 1; j <= 15; j++)
+                        {
+                            var choixVM = Model[i].ListeChoixVM.Where(c => c.choix.Point == j).FirstOrDefault();
+                            if (choixVM != null && choixVM.choix.Point == j)
+                            {
+                                var logo = choixVM.choix.Logo;
+
+                                bool estGagnant = choixVM.choix.EstBon;
+
+                                string classeFond = estGagnant ? "fond-vert-fonce" : "fond-rouge-fonce";
+                                if (choixVM.statutSerie == Statut.EnCours)
+                                {
+                                    <td><div class="@(choixVM.EnTrainDePerdre ? "fond-rouge-pale":"fond-vert-pale")"><img class="img-logo-classement" src="@logo" /></div></td>
+                                }
+                                else
+                                {
+                                    <td><div class="@classeFond align-items-center"><img class="img-logo-classement" src="@logo" /></div></td>
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                        }
+                        <td class="ronde1">@Model[i].PredictionsBonnes1reRde</td>
+                        <td class="ronde1">@Model[i].PredictionsFausses1reRde</td>
+                        <td class="ronde1">@Model[i].PointsAccumules1reRde</td>
+                        <td class="ronde1">@Model[i].PointsPerdus1reRde</td>
+                        <td class="ronde2">@Model[i].PredictionsBonnes2reRde</td>
+                        <td class="ronde2">@Model[i].PredictionsFausses2reRde</td>
+                        <td class="ronde2">@Model[i].PointsAccumules2reRde</td>
+                        <td class="ronde2">@Model[i].PointsPerdus2reRde</td>
+                        <td class="ronde3">@Model[i].PredictionsBonnes3reRde</td>
+                        <td class="ronde3">@Model[i].PredictionsFausses3reRde</td>
+                        <td class="ronde3">@Model[i].PointsAccumules3reRde</td>
+                        <td class="ronde3">@Model[i].PointsPerdus3reRde</td>
+                        <td class="ronde4">@Model[i].PredictionsBonnes4reRde</td>
+                        <td class="ronde4">@Model[i].PredictionsFausses4reRde</td>
+                        <td class="ronde4">@Model[i].PointsAccumules4reRde</td>
+                        <td class="ronde4">@Model[i].PointsPerdus4reRde</td>
+                        <td>@Model[i].PredictionsBonnesTotal</td>
+                        <td>@Model[i].PredictionsFaussesTotal</td>
+                        <td>@Model[i].PointsRdeEnCours</td>
+                        <td>@Model[i].PointsAccumulesTotal</td>
+                        <td>@Model[i].PointsPerdusTotal</td>
+                        <td>@Model[i].PointsEnJeu</td>
+                        <td>@Model[i].PointsPotentiels</td>
+                    </tr>                
+                }
+            }
+        </tbody>
+    </table>
+
+    @section Scripts {
+        <script src="~/js/TrierTableNom.js"></script>
+        <script src="~/js/TrierTableNombre.js"></script>
+        <script src="~/js/RechercheNom.js"></script>
+        <script src="~/js/ToggleSection.js"></script>
+    }
+}
+else
+{
+    <div class="text-center">
+        <h3 class="text-success">Aucun participant inscrit</h3>
+    </div>
+}

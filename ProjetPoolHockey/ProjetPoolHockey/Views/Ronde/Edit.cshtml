@@ -1,0 +1,57 @@
+﻿@model ProjetPoolHockey.Models.Ronde
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Ronde</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Numero" class="control-label"></label>
+                <input asp-for="Numero" class="form-control" readonly />
+                <span asp-validation-for="Numero" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Statut" class="control-label"></label>
+                <select asp-for="Statut" class="form-control" asp-items="Html.GetEnumSelectList<ProjetPoolHockey.Utility.Statut>()">
+                    <option value="">Sélectionnez un statut</option>
+                </select>
+                <span asp-validation-for="Statut" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SaisonId" class="control-label"></label>
+                <select asp-for="SaisonId" class="form-control" asp-items="ViewBag.SaisonId" id="SaisonId"></select>
+                <span asp-validation-for="SaisonId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+
+@section Scripts {
+
+    <script>
+        document.getElementById('SaisonId').addEventListener('mousedown', function (event) {
+            event.preventDefault();
+        });
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

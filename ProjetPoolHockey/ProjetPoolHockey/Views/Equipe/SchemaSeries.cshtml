@@ -1,0 +1,109 @@
+﻿@model SeriesVM
+
+@{
+    ViewData["Title"] = "Affichage des séries";
+}
+
+<img src="https://assets.nhle.com/logos/playoffs/png/scp-horizontal-banner-fr.png" alt="logo_bracketFr" />
+<div class="row justify-content-center mx-1">
+    <!-- Association Ouest -->
+    <div class="d-flex justify-content-between align-items-center">
+        <h3 class="text-center">Association Ouest</h3>
+        <h3 class="text-center">Association Est</h3>
+    </div>
+    <div class="col d-flex justify-content-center align-items-center @(Model.AssOuest_SecCentrale_Serie1 != null ? "bg-primary" : "") rounded-start">
+        <div class="m-1 justify-content-center">
+            @if (Model.AssOuest_SecCentrale_Serie1 != null)
+            {
+                        <partial name="_SchemaBracketPartial" model="@Model.AssOuest_SecCentrale_Serie1" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssOuest_SecCentrale_Serie2" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssOuest_SecPacifique_Serie1" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssOuest_SecPacifique_Serie2" />
+            }
+        </div>
+    </div>
+    <div class="col d-flex justify-content-center align-items-center @(Model.AssOuest_SecCentrale_Gagnants != null ? "bg-primary" : "")">
+        <div class="m-1">
+            @if (Model.AssOuest_SecCentrale_Gagnants != null)
+            {
+                        <partial name="_SchemaBracketPartial" model="@Model.AssOuest_SecCentrale_Gagnants" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssOuest_SecPacifique_Gagnants" />
+            }
+        </div>
+    </div>
+    <div class="col d-flex justify-content-center align-items-center @(Model.SerieDemiFinaleOuest != null ? "bg-primary" : "") rounded-end">
+        <div class="m-1">
+            @if (Model.SerieDemiFinaleOuest != null)
+            {
+                        <partial name="_SchemaBracketPartial" model="@Model.SerieDemiFinaleOuest" />
+            }
+        </div>
+    </div>
+
+    <!-- Finale -->
+    <div class="col d-flex flex-column justify-content-center align-items-center @(Model.BracketSerieFinal != null ? "bg-dark" : "")">
+        @if (Model.BracketSerieFinal != null)
+        {
+                    <div class="final schema-equipe-users p-3 mb-5 border-3 rounded w-auto text-center">
+                        <div class="text-center">Gagnant final</div>
+                @if (Model.BracketSerieFinal.Equipe1_Score == 4)
+                {
+                                    <img class="img-logo" src="@Model.BracketSerieFinal.Equipe1_Logo
+                                            " />
+                }
+                @if (Model.BracketSerieFinal.Equipe2_Score == 4)
+                {
+                                    <img class="img-logo" src="@Model.BracketSerieFinal.Equipe2_Logo" />
+                }
+                    </div>
+            ViewData["NomSerie"] = Model.GetType().GetProperty("BracketSerieFinal").Name;
+            @Html.Partial("_SchemaBracketPartial", Model.BracketSerieFinal)
+            ViewData.Remove("NomSerie");
+        }
+    </div>
+
+    <!-- Association Est -->
+    <div class="col d-flex justify-content-center align-items-center @(Model.SerieDemiFinalEst != null ? "bg-danger" : "") rounded-start">
+        <div class="m-1">
+            @if (Model.SerieDemiFinalEst != null)
+            {
+                        <partial name="_SchemaBracketPartial" model="@Model.SerieDemiFinalEst" />
+            }
+        </div>
+    </div>
+    <div class="col d-flex justify-content-center align-items-center @(Model.AssEst_SecAtlantique_Gagnants != null ? "bg-danger" : "")">
+        <div class="m-1">
+            @if (Model.AssEst_SecAtlantique_Gagnants != null)
+            {
+                        <partial name="_SchemaBracketPartial" model="@Model.AssEst_SecAtlantique_Gagnants" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssEst_SecMetropolitaine_Gagnants" />
+            }
+        </div>
+    </div>
+    <div class="col d-flex justify-content-center align-items-center @(Model.AssEst_SecAtlantique_Serie1 != null ? "bg-danger" : "") rounded-end">
+        <div class="m-1">
+            @if (Model.AssEst_SecAtlantique_Serie1 != null)
+            {
+                        <partial name="_SchemaBracketPartial" model="@Model.AssEst_SecAtlantique_Serie1" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssEst_SecAtlantique_Serie2" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssEst_SecMetropolitaine_Serie1" />
+
+                        <partial name="_SchemaBracketPartial" model="@Model.AssEst_SecMetropolitaine_Serie2" />
+            }
+        </div>
+    </div>
+
+    @if (Model.AssOuest_SecCentrale_Serie1 == null || Model.AssEst_SecAtlantique_Serie1 == null)
+    {
+                <div class="text-center">
+                    <h3 class="text-success">Aucune série en cours</h3>
+                </div>
+    }
+</div>

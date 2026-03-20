@@ -1,0 +1,73 @@
+﻿@model List<ScoreParticipantsVM>
+
+@{
+	ViewData["Title"] = "Home Page";
+	var user = await UserManager.GetUserAsync(HttpContextAccessor.HttpContext.User);
+}
+
+<div class="text-center">
+	<h1>@ViewBag.Date</h1>
+	<h1>Pools de hockey des Séries</h1>
+	@if (user != null && !User.IsInRole("admin"))
+	{
+		var participant = Model.Where(vm => vm.Pseudo == user.Pseudo).First();
+		<h4>Votre score</h4>
+		<table class="table table-dark table-striped table-hover">
+			<thead>
+				<tr>
+					<th>Participant</th>
+					<th>Pointage</th>
+					<th>Position</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr id="user-row">
+					<td>@participant.Pseudo</td>
+					<td>@participant.Pointage</td>
+					<td>@(Model.IndexOf(participant) + 1)</td>
+				</tr>
+			</tbody>
+		</table>
+	}
+	@if (Model.Count > 0)
+	{
+		<h3>Classement global</h3>
+		<table class="table table-dark table-striped table-hover">
+			<thead>
+				<tr>
+					<th>Participant</th>
+					<th>Pointage</th>
+					<th>Position</th>
+				</tr>
+			</thead>
+			<tbody>
+				@if (user != null)
+				{
+					@for (int i = 0; i < 15; i++)
+					{
+						if (Model[i].Pseudo != user.Pseudo)
+						{
+							<tr>
+								<td>@Model[i].Pseudo</td>
+								<td>@Model[i].Pointage</td>
+								<td>@(i + 1)</td>
+							</tr>
+						}
+					}
+				}
+				else
+				{
+					@for (int i = 0; i < 15; i++)
+					{
+						<tr>
+							<td>@Model[i].Pseudo</td>
+							<td>@Model[i].Pointage</td>
+							<td>@(i + 1)</td>
+						</tr>
+					}
+				}
+			</tbody>
+		</table>
+	}
+</div>
+

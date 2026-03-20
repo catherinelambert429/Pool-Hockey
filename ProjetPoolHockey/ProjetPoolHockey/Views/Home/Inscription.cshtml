@@ -1,0 +1,60 @@
+﻿@model InscriptionVM
+
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+
+<h2 class="text-center">Inscription</h2>
+
+<div class="row justify-content-around">
+    <form asp-action="Inscription" asp-controller="Home" method="post" class="col-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="Pseudo" class="form-label mb-0"></label><span class="text-danger">*</span>
+            <input asp-for="Pseudo" class="form-control" />
+            <span asp-validation-for="Pseudo" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-1">
+            <label asp-for="Nom" class="form-label mb-0"></label><span class="text-danger">*</span>
+            <input asp-for="Nom" class="form-control" />
+            <span asp-validation-for="Nom" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-1">
+            <label asp-for="Prenom" class="form-label mb-0">Prénom</label><span class="text-danger">*</span>
+            <input asp-for="Prenom" class="form-control" />
+            <span asp-validation-for="Prenom" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-1">
+            <label asp-for="MotPasse" class="form-label mb-0">Mot de passe</label><span class="text-danger">*</span>
+            <input asp-for="MotPasse" class="form-control" />
+            <span asp-validation-for="MotPasse" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-1">
+            <label asp-for="MotPasseConfirmation" class="form-label mb-0">Confirmation mot de passe</label><span class="text-danger">*</span>
+            <input asp-for="MotPasseConfirmation" class="form-control" />
+            <span asp-validation-for="MotPasseConfirmation" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-1">
+            <label asp-for="Courriel" class="form-label mb-0"></label><span class="text-danger">*</span>
+            <input asp-for="Courriel" class="form-control" />
+            <span asp-validation-for="Courriel" class="text-danger"></span>
+        </div>
+        <div class="form-group form-check my-1">
+            <label class="form-check-label">
+                <input class="form-check-input" asp-for="EstAvise" /> Recevoir des notifications
+            </label>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <span class="text-danger fs-6">( * ) Ces champs sont requis</span>
+            <div class="d-inline">
+                <button type="submit" class="btn btn-outline-primary">S'inscrire</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,68 @@
+@model ProjetPoolHockey.Models.Participant
+
+@{
+    ViewData["Title"] = "Ajouter";
+}
+
+<h1>Ajouter</h1>
+
+<h4>Participant</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Pseudo" class="control-label"></label> <span class="text-danger"> *</span>
+                <input asp-for="Pseudo" class="form-control" />
+                <span asp-validation-for="Pseudo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nom" class="control-label"></label> <span class="text-danger"> *</span>
+                <input asp-for="Nom" class="form-control" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Prenom" class="control-label"></label> <span class="text-danger"> *</span>
+                <input asp-for="Prenom" class="form-control" />
+                <span asp-validation-for="Prenom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cellulaire" class="control-label"></label>
+                <input asp-for="Cellulaire" class="form-control" type="tel"/>
+                <span asp-validation-for="Cellulaire" class="text-danger"></span> 
+            </div>
+            <div class="form-group">
+                <label asp-for="Courriel" class="control-label"></label> <span class="text-danger"> *</span>
+                <input asp-for="Courriel" class="form-control" type="email"/>
+                <span asp-validation-for="Courriel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MotPasse" class="control-label">Mot de passe</label> <span class="text-danger"> *</span>
+                <input asp-for="MotPasse" class="form-control" type="password" />
+                <span asp-validation-for="MotPasse" class="text-danger"></span>
+            </div>
+            <div class="mt-2 d-flex justify-content-between">
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="EstAvise" /> @Html.DisplayNameFor(model => model.EstAvise)
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="EstAdmin" id="EstAdmin" class="form-check-input" value="true" />
+                    <label asp-for="EstAdmin" class="form-check-label">Nouvel administrateur?</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Ajouté" class="btn btn-primary" />
+            </div>
+            <div class="text-end">
+                <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

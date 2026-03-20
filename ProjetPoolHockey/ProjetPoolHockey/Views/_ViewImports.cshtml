@@ -1,0 +1,11 @@
+﻿@using ProjetPoolHockey
+@using ProjetPoolHockey.Utility
+@using ProjetPoolHockey.Models
+@using ProjetPoolHockey.ViewModels
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authorization
+@inject IHttpContextAccessor HttpContextAccessor
+@inject SignInManager<Participant> SignInManager
+@inject UserManager<Participant> UserManager
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

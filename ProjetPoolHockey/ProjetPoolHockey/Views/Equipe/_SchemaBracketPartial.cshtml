@@ -1,0 +1,16 @@
+﻿@model SeriesVM.BracketSeriesVM
+
+@{
+    var nomSerie = ViewData["NomSerie"] as string;
+}
+
+<div class="schema-serie @(nomSerie == "BracketSerieFinal" ? "d-flex justify-content-center align-items-center" : "")">
+    <div class="schema-equipe-users border @(nomSerie == "BracketSerieFinal" ? "border-primary" : "border-dark") border-3 rounded">
+        <img class="img-logo" src="@Model.Equipe1_Logo" />
+        <span class="align-self-center">@Model.Equipe1_Score</span>
+    </div>
+    <div class="schema-equipe-users border @(nomSerie == "BracketSerieFinal" ? "border-primary" : "border-dark") border-3 rounded">
+        <img class="img-logo" src="@Model.Equipe2_Logo" />
+        <span class="align-self-center">@Model.Equipe2_Score</span>
+    </div>
+</div>

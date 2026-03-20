@@ -1,0 +1,22 @@
+﻿@model ConnexionVM
+
+    <div class="form-group text-dark">
+        <label class="form-label mb-0" asp-for="Identifiant"></label>
+        <input asp-for="Identifiant" class="form-control" />
+        <span asp-validation-for="Identifiant" class="text-danger"></span>
+    </div>
+
+    <div class="form-group text-dark my-2">
+        <label class="form-label mb-0" asp-for="MotDePasse">Mot de passe</label>
+        <input asp-for="MotDePasse" type="password" class="form-control" />
+        <span asp-validation-for="MotDePasse" class="text-danger"></span>
+    </div>
+
+    <div class="form-group text-dark d-flex justify-content-between align-items-center">
+        <div class="form-check form-switch">
+            <input asp-for="EstMemorise" class="form-check-input" />
+            <label class="form-check-label" asp-for="EstMemorise" class="form-check-label"></label>
+        </div>
+        <a class="ms-auto text-decoration-none" href="#">Mot de passe oublié...</a>
+    </div>
+

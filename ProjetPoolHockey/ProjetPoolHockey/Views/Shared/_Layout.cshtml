@@ -1,0 +1,144 @@
+﻿@{
+	var user = await UserManager.GetUserAsync(HttpContextAccessor.HttpContext.User);
+	var connexionVM = new ConnexionVM();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - ProjetPoolHockey</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/ProjetPoolHockey.styles.css" asp-append-version="true" />
+	@await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="text-white">
+	<header>
+		<nav class="navbar navbar-expand-sm navbar-toggleable-sm card navbar-light bg-white border-bottom box-shadow mb-3">
+			<div class="container-fluid">
+				<a class="navbar-brand" asp-controller="Home" asp-action="Index">Pool4Sport</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+						aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+					<ul class="navbar-nav flex-grow-1">
+						<li class="nav-item">
+							<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Accueil</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-dark" asp-controller="Participant" asp-action="Classement">Classement</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-dark" asp-controller="Equipe" asp-action="SchemaSeries">Schéma des séries</a>
+						</li>
+						<li class="nav-item dropdown">
+							<a class="nav-link text-dark dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+								Administrateurs
+							</a>
+							<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+								<li><a class="dropdown-item" asp-controller="Participant" asp-action="Index">Participants</a></li>
+								<li><a class="dropdown-item" asp-controller="Equipe" asp-action="ChoixAffrontement">Choix des affrontements</a></li>
+								<li><a class="dropdown-item" asp-controller="Ronde" asp-action="Index">Rondes</a></li>
+								<li><a class="dropdown-item" asp-controller="Equipe" asp-action="GestionSeries">Géré les séries</a></li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+				<div>
+					@if (User.Identity.IsAuthenticated)
+					{
+						<div id="leftBox" class="pb-0">
+							<div class="d-flex align-items-center">
+								<div id="moreInfoContent" class="collapse text-start p-2" data-bs-toggle="collapse" data-bs-target=".collapse">
+									<div class="flex-column text-center text-black">
+										<p class="fs-5 m-0 p-0">@(user.Prenom + " " + user.Nom)</p>
+										<p class="fs-6 m-0 p-0">@user.Courriel</p>
+									</div>
+								</div>
+								<div>
+									<div class="info-container" data-bs-toggle="collapse" data-bs-target=".collapse">
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height:30px; width:30px;">
+											<path d="M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2c35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z" />
+										</svg>
+										<span class="text-dark d-block">@user.Pseudo</span>
+									</div>
+									<div id="logoutSection" class="collapse text-end">
+										<button class="btn btn-secondary btn-sm mb-1 mx-0" data-bs-toggle="modal" data-bs-target="#deconnexionModal">
+											<a class="text-white">Déconnexion</a>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					}
+					else
+					{
+						<button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#connexionModal">Connexion</button>
+					}
+
+				</div>
+			</div>
+		</nav>
+	</header>
+	<div class="container">
+		<div class="modal fade" id="connexionModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h1 class="modal-title fs-5 text-dark" id="exampleModalLabel">Connexion</h1>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form asp-action="Connexion" asp-controller="Home" method="post">
+						<div class="modal-body">
+							<partial name="_ConnexionPartial" model="connexionVM" />
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+							<button type="submit" class="btn btn-primary">Se connecter</button>
+						</div>
+					</form>
+					<a asp-action="Inscription" asp-controller="Home" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover m-1 align-self-center">Pas inscrit? Cliquer ici.</a>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" tabindex="-1" id="deconnexionModal" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-sm">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h3 class="modal-title fs-5 text-dark">Déconnexion</h3>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body text-end">
+						<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Non</button>
+						<button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+							<a class="text-white text-decoration-none" asp-action="Deconnexion" asp-controller="Home">Se déconnecter</a>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<partial name="_Notifications" />
+		<main role="main" class="pb-3 card-body">
+			@RenderBody()
+		</main>
+	</div>
+
+	<footer class="footer card text-dark">
+		<div class="container text-center">
+			<p class="fs-6 m-0 p-0">&copy; 2025 - Pool4Sport - &reg; SportsLogos.Net</p>
+		</div>
+	</footer>
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	<script src="~/js/Collapse_Deconnexion.js"></script>
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

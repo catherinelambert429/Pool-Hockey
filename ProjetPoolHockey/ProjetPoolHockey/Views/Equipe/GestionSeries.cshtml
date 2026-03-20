@@ -1,0 +1,338 @@
+﻿@model RondesVM
+
+@{
+	ViewData["Title"] = "Affichage des séries";
+}
+
+<h2 class="text-center mb-4">Schéma des séries</h2>
+@if (Model.ronde1.Count != 0)
+{
+	<form asp-action="GestionSeries">
+		<div class="row justify-content-center mx-1">
+			<!-- Association Ouest -->
+
+			<div class="d-flex justify-content-between align-items-center">
+				<h3 class="text-center">Association Ouest</h3>
+				<h3 class="text-center">Association Est</h3>
+			</div>
+			<div class="col d-flex justify-content-center align-items-center @(Model.ronde1 != null ? "bg-primary" : "") rounded-start">
+				<div class="m-1 justify-content-center">
+					@if (Model.ronde1 != null && Model.ronde1.Count == 8)
+					{
+						@for (int i = 0; i < Model.ronde1.Count / 2; i++)
+						{
+							<div class="schema-serie">
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde1[i].Equipe1.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde1Equipe1_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde1Equipe1_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="ronde1[i].Equipe1_Score" id="ScoreRonde1Equipe1_@(i)" />
+										<input type="hidden" asp-for="ronde1[i].Equipe1Id" />
+									</div>
+								</div>
+
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde1[i].Equipe2.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde1Equipe2_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde1Equipe2_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="ronde1[i].Equipe2_Score" id="ScoreRonde1Equipe2_@(i)" />
+										<input type="hidden" asp-for="ronde1[i].Equipe2Id" />
+									</div>
+								</div>
+							</div>
+							<input type="hidden" asp-for="@Model.ronde1[i].SerieId" />
+						}
+					}
+				</div>
+			</div>
+
+			<div class="col d-flex justify-content-center align-items-center @(Model.ronde2 != null ? "bg-primary" : "")">
+				<div class="m-1">
+					@if (Model.ronde2 != null && Model.ronde2.Count == 4)
+					{
+						@for (int i = 0; i < Model.ronde2.Count / 2; i++)
+						{
+							<div class="schema-serie">
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde2[i].Equipe1.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde2Equipe1_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde2Equipe1_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="ronde2[i].Equipe1_Score" id="ScoreRonde2Equipe1_@(i)" />
+										<input type="hidden" asp-for="ronde2[i].Equipe1Id" />
+									</div>
+								</div>
+							</div>
+
+							<div class="schema-serie">
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde2[i].Equipe2.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde2Equipe2_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde2Equipe2_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="@Model.ronde2[i].Equipe2_Score" id="ScoreRonde2Equipe2_@(i)" />
+										<input type="hidden" asp-for="ronde2[i].Equipe2Id" />
+									</div>
+								</div>
+							</div>
+							<input type="hidden" asp-for="@Model.ronde2[i].SerieId" />
+						}
+					}
+				</div>
+			</div>
+
+			<div class="col d-flex justify-content-center align-items-center @(Model.ronde3 != null ? "bg-primary" : "") rounded-end">
+				<div class="m-1">
+					@if (Model.ronde3 != null && Model.ronde3.Count == 2)
+					{
+						@for (int i = 0; i < Model.ronde3.Count / 2; i++)
+						{
+							<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+								<img class="col img-logo" src="@Model.ronde3[i].Equipe1.Logo" />
+								<div class="col">
+									<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde3Equipe1_@(i)">+1</button>
+									<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde3Equipe1_@(i)">-1</button>
+								</div>
+								<div class="row">
+									<input type="text" asp-for="ronde3[i].Equipe1_Score" id="ScoreRonde3Equipe1_@(i)" />
+									<input type="hidden" asp-for="ronde3[i].Equipe1Id" />
+								</div>
+							</div>
+							<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+								<img class="col img-logo" src="@Model.ronde3[i].Equipe2.Logo" />
+								<div class="col">
+									<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde3Equipe2_@(i)">+1</button>
+									<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde3Equipe2_@(i)">-1</button>
+								</div>
+								<div class="row">
+									<input type="text" asp-for="ronde3[i].Equipe2_Score" id="ScoreRonde3Equipe2_@(i)" />
+									<input type="hidden" asp-for="ronde3[i].Equipe2Id" />
+								</div>
+							</div>
+							<input type="hidden" asp-for="@Model.ronde3[i].SerieId" />
+						}
+					}
+				</div>
+			</div>
+
+			<!-- Finale -->
+			<div class="col d-flex flex-column justify-content-center align-items-center">
+				@if (Model.ronde4 != null && Model.ronde4.Count == 1)
+				{
+					<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+						<img class="col img-logo" src="@Model.ronde4[0].Equipe1.Logo" />
+						<div class="col">
+							<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde4Equipe1_0">+1</button>
+							<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde4Equipe1_0">-1</button>
+						</div>
+						<div class="row">
+							<input type="text" asp-for="ronde4[0].Equipe1_Score" id="ScoreRonde4Equipe1_0" />
+							<input type="hidden" asp-for="ronde4[0].Equipe1Id" />
+						</div>
+					</div>
+
+					<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+						<img class="col img-logo" src="@Model.ronde4[0].Equipe2.Logo" />
+						<div class="col">
+							<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde4Equipe2_0">+1</button>
+							<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde4Equipe2_0">-1</button>
+						</div>
+						<div class="row">
+							<input type="text" asp-for="ronde4[0].Equipe2_Score" id="ScoreRonde4Equipe2_0" />
+							<input type="hidden" asp-for="ronde4[0].Equipe2Id" />
+						</div>
+					</div>
+					<input type="hidden" asp-for="@Model.ronde4[0].SerieId" />
+				}
+			</div>
+
+			<!-- Association Est -->
+			<div class="col d-flex justify-content-center align-items-center @(Model.ronde3 != null ? "bg-primary" : "") rounded-end">
+				<div class="m-1">
+					@if (Model.ronde3 != null && Model.ronde3.Count == 2)
+					{
+						@for (int i = Model.ronde3.Count / 2; i < Model.ronde3.Count; i++)
+						{
+							<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+								<img class="col img-logo" src="@Model.ronde3[i].Equipe1.Logo" />
+								<div class="col">
+									<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde3Equipe1_@(i)">+1</button>
+									<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde3Equipe1_@(i)">-1</button>
+								</div>
+								<div class="row">
+									<input type="text" asp-for="ronde3[i].Equipe1_Score" id="ScoreRonde3Equipe1_@(i)" />
+									<input type="hidden" asp-for="ronde3[i].Equipe1Id" />
+								</div>
+							</div>
+							<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+								<img class="col img-logo" src="@Model.ronde3[i].Equipe2.Logo" />
+								<div class="col">
+									<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde3Equipe2_@(i)">+1</button>
+									<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde3Equipe2_@(i)">-1</button>
+								</div>
+								<div class="row">
+									<input type="text" asp-for="ronde3[i].Equipe2_Score" id="ScoreRonde3Equipe2_@(i)" />
+									<input type="hidden" asp-for="ronde3[i].Equipe2Id" />
+								</div>
+							</div>
+							<input type="hidden" asp-for="@Model.ronde3[i].SerieId" />
+						}
+
+					}
+				</div>
+			</div>
+
+			<div class="col d-flex justify-content-center align-items-center @(Model.ronde2 != null ? "bg-primary" : "")">
+				<div class="m-1">
+					@if (Model.ronde2 != null && Model.ronde2.Count == 4)
+					{
+						@for (int i = Model.ronde2.Count / 2; i < Model.ronde2.Count; i++)
+						{
+							<div class="schema-serie">
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde2[i].Equipe1.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde2Equipe1_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde2Equipe1_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="ronde2[i].Equipe1_Score" id="ScoreRonde2Equipe1_@(i)" />
+										<input type="hidden" asp-for="ronde2[i].Equipe1Id" />
+									</div>
+								</div>
+							</div>
+
+							<div class="schema-serie">
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde2[i].Equipe2.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde2Equipe2_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde2Equipe2_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="@Model.ronde2[i].Equipe2_Score" id="ScoreRonde2Equipe2_@(i)" />
+										<input type="hidden" asp-for="ronde2[i].Equipe2Id" />
+									</div>
+								</div>
+							</div>
+							<input type="hidden" asp-for="@Model.ronde2[i].SerieId" />
+						}
+					}
+				</div>
+			</div>
+
+			<div class="col d-flex justify-content-center align-items-center @(Model.ronde1 != null ? "bg-primary" : "") rounded-start">
+				<div class="m-1 justify-content-center">
+					@if (Model.ronde1 != null && Model.ronde1.Count == 8)
+					{
+						@for (int i = Model.ronde1.Count / 2; i < Model.ronde1.Count; i++)
+						{
+							<div class="schema-serie">
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde1[i].Equipe1.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde1Equipe1_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde1Equipe1_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="ronde1[i].Equipe1_Score" id="ScoreRonde1Equipe1_@(i)" />
+										<input type="hidden" asp-for="ronde1[i].Equipe1Id" />
+									</div>
+								</div>
+
+								<div class="schema-equipe row align-items-center border border-dark border-3 rounded">
+									<img class="col img-logo" src="@Model.ronde1[i].Equipe2.Logo" />
+									<div class="col">
+										<button type="button" class="btn btn-success btnModificationScoreRonde" id="btnAjouterScoreRonde1Equipe2_@(i)">+1</button>
+										<button type="button" class="btn btn-danger btnModificationScoreRonde" id="btnEnleverScoreRonde1Equipe2_@(i)">-1</button>
+									</div>
+									<div class="row">
+										<input type="text" asp-for="ronde1[i].Equipe2_Score" id="ScoreRonde1Equipe2_@(i)" />
+										<input type="hidden" asp-for="ronde1[i].Equipe2Id" />
+									</div>
+								</div>
+							</div>
+							<input type="hidden" asp-for="@Model.ronde1[i].SerieId" />
+						}
+					}
+				</div>
+			</div>
+			<button asp-action="GestionSeries" asp-rondes="@Model" class="btn btn-light">Enregistré</button>
+		</div>
+	</form>
+}
+
+
+
+@if (Model.ronde1.Count == 0)
+{
+	<div class="text-center">
+		<h3 class="text-success">Aucune série en cours</h3>
+	</div>
+}
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		// Pour toutes les rondes et toutes les équipes
+		for (let ronde = 1; ronde <= 4; ronde++) {
+			let roundData = document.querySelectorAll(`[id^='btnAjouterScoreRonde${ronde}']`).length;
+
+			for (let i = 0; i < roundData; i++) {
+				// Récupérer les boutons de chaque équipe dans la ronde
+				let btnAjouterEquipe1 = document.getElementById(`btnAjouterScoreRonde${ronde}Equipe1_${i}`);
+				let btnEnleverEquipe1 = document.getElementById(`btnEnleverScoreRonde${ronde}Equipe1_${i}`);
+				let btnAjouterEquipe2 = document.getElementById(`btnAjouterScoreRonde${ronde}Equipe2_${i}`);
+				let btnEnleverEquipe2 = document.getElementById(`btnEnleverScoreRonde${ronde}Equipe2_${i}`);
+
+				if (btnAjouterEquipe1) {
+					btnAjouterEquipe1.addEventListener('click', function () { Ajouter1(i, ronde, 1); });
+				}
+				if (btnEnleverEquipe1) {
+					btnEnleverEquipe1.addEventListener('click', function () { retirer1(i, ronde, 1); });
+				}
+
+				if (btnAjouterEquipe2) {
+					btnAjouterEquipe2.addEventListener('click', function () { Ajouter1(i, ronde, 2); });
+				}
+				if (btnEnleverEquipe2) {
+					btnEnleverEquipe2.addEventListener('click', function () { retirer1(i, ronde, 2); });
+				}
+			}
+		}
+	});
+
+	// Fonction pour ajouter 1 au score de l'équipe
+	function Ajouter1(i, ronde, equipe) {
+		let scoreInput = document.getElementById(`ScoreRonde${ronde}Equipe${equipe}_${i}`);
+		if (scoreInput) {
+			let score = parseInt(scoreInput.value) || 0;
+			if (score < 4) {
+				score++;
+				scoreInput.value = score;
+			}
+		}
+	}
+
+	// Fonction pour retirer 1 au score de l'équipe
+	function retirer1(i, ronde, equipe) {
+		let scoreInput = document.getElementById(`ScoreRonde${ronde}Equipe${equipe}_${i}`);
+		if (scoreInput) {
+			let score = parseInt(scoreInput.value) || 0;
+			if (score > 0) {
+				score--;
+				scoreInput.value = score;
+			}
+		}
+	}
+
+</script>

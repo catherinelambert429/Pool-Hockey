@@ -1,0 +1,126 @@
+@model IEnumerable<ProjetPoolHockey.Models.Participant>
+
+@{
+    ViewData["Title"] = "Participants";
+}
+
+@section Styles {
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap5.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.bootstrap5.min.css" />
+    <style>
+        .action-buttons {
+            white-space: nowrap;
+        }
+
+        .btn {
+            margin: 2px;
+        }
+    </style>
+}
+
+@if(Model.Count() > 0)
+{
+    <div class="container-fluid mt-4">
+        <div class="row mb-3">
+            <div class="col">
+                <a class="btn btn-primary" asp-action="Create">+ Ajouté Participant</a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="participantsTable" class="table table-dark table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.Pseudo)</th>
+                        <th>@Html.DisplayNameFor(model => model.Nom)</th>
+                        <th>@Html.DisplayNameFor(model => model.Prenom)</th>
+                        <th>@Html.DisplayNameFor(model => model.Courriel)</th>
+                        <th>@Html.DisplayNameFor(model => model.EstAvise)</th>                   
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Pseudo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Nom)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Prenom)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Courriel)</td>
+                            <td>@Html.DisplayFor(modelItem => item.EstAvise)</td>                      
+                            <td class="action-buttons text-end">
+                                <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                                <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                                @if (item.Pseudo != "admin")
+                                {
+                                    <a href="@Url.Action("Prediction", "Participant", new { id = @item.Id, isEditable = true })" class="btn btn-success btn-sm">
+                                        Ajouter/Modifier Prédictions
+                                    </a>
+                                    <a href="@Url.Action("Prediction", "Participant", new { id = @item.Id, isEditable = false })" class="btn btn-info btn-sm">
+                                        Consulter Prédictions
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center">
+        <h3 class="text-success">Aucun participant inscrit</h3>
+    </div>
+}
+
+@section Scripts {
+    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.9/js/responsive.bootstrap5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.2/js/buttons.bootstrap5.min.js"></script>
+   
+    <script>
+        $(document).ready(function() {
+            $('#participantsTable').DataTable({
+                responsive: true,
+                language: {
+                    processing:     "Traitement en cours...",
+                    search:         "Rechercher&nbsp;:",
+                    lengthMenu:     "Afficher _MENU_ éléments",
+                    info:           "Affichage de l'élément _START_ à _END_ sur _TOTAL_ éléments",
+                    infoEmpty:      "Affichage de l'élément 0 à 0 sur 0 élément",
+                    infoFiltered:   "(filtré de _MAX_ éléments au total)",
+                    infoPostFix:    "",
+                    loadingRecords: "Chargement en cours...",
+                    zeroRecords:    "Aucun élément à afficher",
+                    emptyTable:     "Aucune donnée disponible dans le tableau",
+                    paginate: {
+                        first:      "Premier",
+                        previous:   "Précédent",
+                        next:       "Suivant",
+                        last:       "Dernier"
+                    },
+                    buttons: {
+                        copy:       "Copier",
+                        print:      "Imprimer",
+                        excel:      "Excel",
+                        pdf:        "PDF"
+                    }
+                },
+                dom: 'Bfrtip',              
+                pageLength: 10,
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { responsivePriority: 1, targets: [0, 1, 2] },
+                    { responsivePriority: 2, targets: -1 },
+                    { orderable: false, targets: -1 }
+                ]
+            });
+        });
+    </script>
+}
